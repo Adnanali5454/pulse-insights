@@ -35,6 +35,7 @@ Your data stays on your server, visitors who have not consented are counted with
 - [Testing](#testing)
 - [Deployment](#deployment)
 - [Project layout](#project-layout)
+- [Known limits](#known-limits)
 - [Roadmap](#roadmap)
 - [Contributing](#contributing)
 - [License and credit](#license-and-credit)
@@ -315,6 +316,17 @@ tests/                Vitest
 ```
 
 ---
+
+## Known limits
+
+Being upfront saves you time:
+
+- **One admin only.** Multi-user admin with roles is on the roadmap.
+- **Not built yet:** goals and custom funnels defined in the admin, a weekly email digest, and CSV export or a read-only API.
+- **Traffic size.** One events table is fine to tens of millions of rows. Beyond that you should partition it by time.
+- **Needs Node 20+ and PostgreSQL 14+.**
+
+Found a gap? [Open an issue](https://github.com/Adnanali5454/pulse-insights/issues).
 
 ## Roadmap
 
