@@ -1,4 +1,4 @@
-import nodemailer from "nodemailer"
+import nodemailer, { type Transporter } from "nodemailer"
 
 /**
  * Outgoing mail.
@@ -7,13 +7,13 @@ import nodemailer from "nodemailer"
  * logged instead of sent, so the app works out of the box in development.
  */
 
-let transporter: nodemailer.Transporter | null = null
+let transporter: Transporter | null = null
 
 export function isMailConfigured(): boolean {
   return Boolean(process.env.SMTP_HOST)
 }
 
-export function getMailTransporter(): nodemailer.Transporter {
+export function getMailTransporter(): Transporter {
   if (transporter) return transporter
   if (process.env.SMTP_HOST) {
     const port = Number(process.env.SMTP_PORT || 587)
